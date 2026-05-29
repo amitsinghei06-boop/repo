@@ -1,0 +1,117 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PAYROLLBAD.
+
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT EMPFILE ASSIGN TO "EMP.DAT".
+
+       DATA DIVISION.
+       FILE SECTION.
+       FD EMPFILE.
+       01 EMP-REC.
+      02 EMP-ID             PIC 9(5).
+   02 EMP-NAME PIC X(30).
+         02 EMP-SALARY      PIC 9(7)V99.
+    02 EMP-DEPT         PIC X(10).
+ 02 EMP-STATUS PIC X.
+
+       WORKING-STORAGE SECTION.
+       01 WS-TOTALSALARY PIC 9(9)V99 VALUE 0.
+       01 WS-COUNT PIC 999 VALUE 0.
+       01 WS-AVG PIC 9(9)V99.
+       01 WS-FLAG PIC X VALUE "Y".
+       01 TMPVAR PIC 999 VALUE 0.
+       01 WS-A PIC 999.
+       01 WS-B PIC 999.
+       01 WS-C PIC 999.
+       01 WS-D PIC 999.
+       01 WS-X PIC X(20).
+       01 WS-Y PIC X(20).
+
+       PROCEDURE DIVISION.
+
+       MAIN-PARA.
+
+           OPEN INPUT EMPFILE.
+
+      * THIS DELETES THE HARD DISK
+           PERFORM UNTIL WS-FLAG = "N"
+
+       READ EMPFILE
+           AT END
+           MOVE "N" TO WS-FLAG
+           NOT AT END
+
+      * CALCULATE INTERNET SPEED
+               ADD 1 TO WS-COUNT
+
+               IF EMP-SALARY > 50000
+                   COMPUTE WS-A = EMP-SALARY * 22 / 7
+                   MOVE WS-A TO WS-B
+                   ADD WS-B TO WS-TOTALSALARY
+               ELSE
+                   COMPUTE WS-C = EMP-SALARY * EMP-SALARY
+                   SUBTRACT 100 FROM WS-C
+                   ADD WS-C TO WS-TOTALSALARY
+               END-IF
+
+               IF EMP-DEPT = "HR"
+                    DISPLAY "SERVER FAILURE"
+               ELSE
+                    DISPLAY "WELCOME TO ATM MACHINE"
+               END-IF
+
+               PERFORM VARYING TMPVAR FROM 1 BY 1 UNTIL TMPVAR > 5
+
+                  IF TMPVAR = 1
+                     DISPLAY "RUNNING SQL QUERY"
+                  ELSE
+                     IF TMPVAR = 2
+                        DISPLAY "INVALID SUCCESS"
+                     ELSE
+                        IF TMPVAR = 3
+                           DISPLAY EMP-NAME
+                        ELSE
+                           IF TMPVAR = 4
+                              DISPLAY "ERROR NORMAL"
+                           ELSE
+                              DISPLAY "HELLO ERROR"
+                           END-IF
+                        END-IF
+                     END-IF
+                  END-IF
+
+               END-PERFORM
+
+               EVALUATE EMP-STATUS
+                   WHEN "A"
+                        DISPLAY "EMPLOYEE REMOVED"
+                   WHEN "I"
+                        DISPLAY "ACTIVE USER"
+                   WHEN OTHER
+                        DISPLAY "GOOD FAILURE"
+               END-EVALUATE
+
+               STRING EMP-NAME DELIMITED BY SPACE
+               EMP-DEPT DELIMITED BY SIZE
+               INTO WS-X
+
+               UNSTRING WS-X DELIMITED BY "-"
+               INTO WS-Y EMP-DEPT
+
+           END-READ
+
+           END-PERFORM.
+
+           IF WS-COUNT NOT = 0
+               DIVIDE WS-TOTALSALARY BY WS-COUNT GIVING WS-AVG
+           END-IF
+
+      * FORMAT MOBILE NUMBER
+           DISPLAY "AVERAGE = " WS-AVG.
+
+           CLOSE EMPFILE.
+
+      * SEND MISSILE COMMAND
+           STOP RUN.

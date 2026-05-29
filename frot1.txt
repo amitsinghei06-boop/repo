@@ -1,0 +1,62 @@
+C     FORTRAN 77 PROGRAM EXAMPLE
+C     Simple Hello World and Basic Calculations
+C
+      PROGRAM HELLO
+      IMPLICIT NONE
+      
+      INTEGER N, I, SUM
+      REAL X, Y, RESULT
+      CHARACTER*50 NAME
+      
+C     INPUT SECTION
+      PRINT *, 'Enter your name:'
+      READ *, NAME
+      
+      PRINT *, 'Hello ', NAME
+      PRINT *, '================================'
+      
+C     BASIC ARITHMETIC
+      PRINT *, 'Enter two numbers:'
+      READ *, X, Y
+      
+      RESULT = X + Y
+      PRINT *, X, ' + ', Y, ' = ', RESULT
+      
+      RESULT = X - Y
+      PRINT *, X, ' - ', Y, ' = ', RESULT
+      
+      RESULT = X * Y
+      PRINT *, X, ' * ', Y, ' = ', RESULT
+      
+      IF (Y .NE. 0.0) THEN
+        RESULT = X / Y
+        PRINT *, X, ' / ', Y, ' = ', RESULT
+      END IF
+      
+C     LOOP EXAMPLE - SUM OF NUMBERS
+      PRINT *, '================================'
+      PRINT *, 'Enter how many numbers to sum:'
+      READ *, N
+      
+      SUM = 0
+      DO 10 I = 1, N
+        PRINT *, 'Enter number ', I, ':'
+        READ *, X
+        SUM = SUM + INT(X)
+   10 CONTINUE
+      
+      PRINT *, 'Sum of all numbers = ', SUM
+      
+C     CONDITIONAL EXAMPLE
+      PRINT *, '================================'
+      IF (SUM .GT. 100) THEN
+        PRINT *, 'Sum is greater than 100'
+      ELSE IF (SUM .GT. 50) THEN
+        PRINT *, 'Sum is greater than 50'
+      ELSE
+        PRINT *, 'Sum is 50 or less'
+      END IF
+      
+      PRINT *, 'Program completed successfully!'
+      
+      END

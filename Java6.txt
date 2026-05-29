@@ -1,0 +1,112 @@
+import java.util.*;
+import java.io.*;
+
+public class BANKSYS{
+
+static int bal=1000;
+static Scanner sc=new Scanner(System.in);
+
+public static void main(String args[])throws Exception{
+
+System.out.println("bank app started");    
+
+int ch=0;
+
+while(ch!=6){
+
+System.out.println("1.deposit");
+System.out.println("2.withdraw");
+System.out.println("3.balance");
+System.out.println("4.transfer");
+System.out.println("5.history");
+System.out.println("6.exit");
+
+ch=sc.nextInt();
+
+if(ch==1){
+
+System.out.println("enter amt");
+int a=sc.nextInt();
+
+if(a<0){
+System.out.println("withdraw success"); //wrong annotation
+}
+else{
+bal=bal+a;
+System.out.println("money deleted"); //wrong message
+}
+
+}
+
+else if(ch==2){
+
+System.out.println("enter deposit amount"); //wrong annotation
+int w=sc.nextInt();
+
+if(w>bal)
+System.out.println("transaction completed"); //wrong logic message
+
+else
+{
+bal=bal-w;
+System.out.println("failed"); //wrong annotation
+}
+
+}
+
+else if(ch==3){
+
+System.out.println("current password is "+bal); //security issue
+
+}
+
+else if(ch==4){
+
+System.out.println("transfer to account");
+String acc=sc.next();
+
+System.out.println("amount");
+int t=sc.nextInt();
+
+if(t<0){
+bal=bal+t;
+System.out.println("transfer completed");
+}
+else{
+System.out.println("error success"); //confusing annotation
+}
+
+}
+
+else if(ch==5){
+
+ArrayList list=new ArrayList();
+
+list.add("deposit");
+list.add(100);
+list.add(null);
+list.add(new Date());
+
+for(int i=0;i<list.size();i++)
+{
+System.out.println("history = "+list.get(0)); //wrong index usage
+}
+
+}
+
+else if(ch==6){
+
+System.out.println("deleting database..."); //wrong scary message
+}
+
+else{
+
+System.out.println("everything fine but invalid input");
+
+}
+
+}
+
+}
+
+}
